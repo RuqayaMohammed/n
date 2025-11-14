@@ -1,16 +1,17 @@
-html_code = """
 <!DOCTYPE html>
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نظام إشعار الغياب – بساتين</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
   background-color: #f2f7fa;
   text-align: center;
-  margin: 0; padding: 0;
+  margin: 0;
+  padding: 0;
 }
 h2 {
   background-color: #4a90e2;
@@ -41,10 +42,16 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-button:hover { background-color: #357ab8; }
-.note { font-size: 13px; color: #666; }
+button:hover {
+  background-color: #357ab8;
+}
+.note {
+  font-size: 13px;
+  color: #666;
+}
 </style>
 </head>
+
 <body>
 
 <h2>نظام إشعار الغياب – بساتين</h2>
@@ -64,37 +71,37 @@ button:hover { background-color: #357ab8; }
   <select id="students" multiple size="5"></select>
 
   <button id="sendBtn">إرسال إشعارات الغياب</button>
-  <p class="note">اختر أكثر من طالبة بالضغط على Ctrl (أو Cmd) أو باللمس المطول</p>
+  <p class="note">اختر أكثر من طالبة بالضغط على Ctrl أو باللمس المطول</p>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
 
   const data = {
     stage1: {
       "شعبة 1": [
-        {name:"مريم عبدالله", phone:"96891234567"},
-        {name:"سارة خالد", phone:"96898765432"},
-        {name:"ليلى سعيد", phone:"96891122334"}
+        { name: "مريم عبدالله", phone: "96891234567" },
+        { name: "سارة خالد", phone: "96898765432" },
+        { name: "ليلى سعيد", phone: "96891122334" }
       ],
       "شعبة 2": [
-        {name:"أسماء علي", phone:"96897654321"},
-        {name:"هالة يوسف", phone:"96899887766"},
-        {name:"نور محمد", phone:"96891239876"}
+        { name: "أسماء علي", phone: "96897654321" },
+        { name: "هالة يوسف", phone: "96899887766" },
+        { name: "نور محمد", phone: "96891239876" }
       ]
     },
     stage2: {
       "شعبة 1": [
-        {name:"ريما سعيد", phone:"96892234567"},
-        {name:"جنى خالد", phone:"96892765432"},
-        {name:"تالا يوسف", phone:"96892112334"}
+        { name: "ريما سعيد", phone: "96892234567" },
+        { name: "جنى خالد", phone: "96892765432" },
+        { name: "تالا يوسف", phone: "96892112334" }
       ]
     },
     stage3: {
       "شعبة 1": [
-        {name:"جنى مريم", phone:"96893234567"},
-        {name:"لين سارة", phone:"96893765432"},
-        {name:"ميار ليلى", phone:"96893112334"}
+        { name: "جنى مريم", phone: "96893234567" },
+        { name: "لين سارة", phone: "96893765432" },
+        { name: "ميار ليلى", phone: "96893112334" }
       ]
     }
   };
@@ -103,27 +110,29 @@ document.addEventListener("DOMContentLoaded", function() {
   const classSelect = document.getElementById("class");
   const studentSelect = document.getElementById("students");
 
-  gradeSelect.addEventListener("change", function() {
+  gradeSelect.addEventListener("change", function () {
     const grade = this.value;
     classSelect.innerHTML = '<option value="">اختر الشعبة</option>';
-    studentSelect.innerHTML = '';
-    if(data[grade]) {
-      for(let cls in data[grade]) {
-        let option = document.createElement("option");
+    studentSelect.innerHTML = "";
+
+    if (data[grade]) {
+      Object.keys(data[grade]).forEach(cls => {
+        const option = document.createElement("option");
         option.value = cls;
         option.textContent = cls;
         classSelect.appendChild(option);
-      }
+      });
     }
   });
 
-  classSelect.addEventListener("change", function() {
+  classSelect.addEventListener("change", function () {
     const grade = gradeSelect.value;
     const cls = this.value;
-    studentSelect.innerHTML = '';
-    if(data[grade] && data[grade][cls]) {
+    studentSelect.innerHTML = "";
+
+    if (data[grade] && data[grade][cls]) {
       data[grade][cls].forEach(student => {
-        let option = document.createElement("option");
+        const option = document.createElement("option");
         option.value = student.phone;
         option.textContent = student.name;
         studentSelect.appendChild(option);
@@ -131,28 +140,8 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
 
-  document.getElementById("sendBtn").addEventListener("click", function() {
-    const selected = Array.from(studentSelect.selectedOptions);
-    if(selected.length === 0) { alert("اختر طالبة واحدة على الأقل"); return; }
-
-    const today = new Date();
-    const dateStr = today.toLocaleDateString("ar-OM", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
-
-    selected.forEach((option, idx) => {
-      setTimeout(() => {
-        const msg = encodeURIComponent(السلام عليكم، نود إعلامكم بغياب الطالبة ${option.textContent} بتاريخ ${dateStr}. إدارة بساتين.);
-        const url = \https://wa.me/\${option.value}?text=\${msg}\;
-        window.open(url, "_blank");
-      }, idx*700);
-    });
-  });
-
 });
 </script>
 
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
